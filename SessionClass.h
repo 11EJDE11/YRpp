@@ -198,7 +198,10 @@ public:
 	int GameVersion;
 	DynamicVectorClass<class MultiMission*> MultiMission;
 	char ScenarioFilename[0x202]; // 0x6A8
-	PROTECTED_PROPERTY(char, unknown_8AA[0x1626]);
+	PROTECTED_PROPERTY(char, unknown_8AA[0x5E]);
+	int KickVotes[8]; // 0x908, by house: votes to remove it since the wait dialog opened
+	int KickVoters[64]; // 0x928, who cast them, -1 for none
+	PROTECTED_PROPERTY(char, unknown_A28[0x14A8]);
 	bool PlayerChatEnabled[8]; // 0x1ED0, indexed by house array index
 	bool LANTaunts;
 	bool WOLTaunts;
@@ -217,3 +220,4 @@ public:
 #pragma pack(pop)
 
 static_assert(sizeof(SessionClass) == 0x30DC);
+static_assert(offsetof(SessionClass, KickVotes) == 0x908 && offsetof(SessionClass, PlayerChatEnabled) == 0x1ED0);

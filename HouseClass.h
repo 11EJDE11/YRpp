@@ -314,6 +314,11 @@ public:
 	void RegisterJustBuilt(TechnoClass* pTechno)
 		{ JMP_THIS(0x4FB6B0); }
 
+	// Executes a PLACE event: puts a completed building on the cell, or exits a completed unit from a
+	// factory that can build it (heap id -1 and Unsorted::CellNone).
+	bool PlaceObject(AbstractType rtti, int heapId, int naval, const CellStruct* pCell)
+		{ JMP_THIS(0x4FB0E0); }
+
 	bool CanAlly(HouseClass* pOther) const
 		{ JMP_THIS(0x501540); }
 

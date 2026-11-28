@@ -100,6 +100,9 @@ public:
 
 	static void __fastcall RemoveAllInactive() JMP_STD(0x725C70);
 
+	// What RemoveAllInactive deletes at the end of the frame.
+	DEFINE_REFERENCE(DynamicVectorClass<AbstractClass*>, PendingDelete, 0xB0F698u)
+
 	void AnnounceExpiredPointer(bool removed = true) {
 		AnnounceExpiredPointer(this, removed);
 	}

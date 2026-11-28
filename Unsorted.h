@@ -683,6 +683,9 @@ namespace Unsorted
 
 	DEFINE_REFERENCE(CellStruct, CellSpreadTable, 0xABD490)
 
+	// The game's CELL_NONE, (0, 0), the one the sidebar's PLACE events pass.
+	DEFINE_REFERENCE(const CellStruct, CellNone, 0xB07DD8)
+
 	DEFINE_REFERENCE(int, CurrentSWType, 0x8809A0)
 
 	static const int except_txt_length = 0xFFFF;

@@ -37,6 +37,9 @@ public:
 
 	DEFINE_REFERENCE(bool, PlanningModeActive, 0xAC4CF4u)
 
+	// Reads PlanningModeActive.
+	static bool __fastcall IsPlanningModeActive() JMP_STD(0x637AA0);
+
 	static void __cdecl DrawAllBackground()
 		JMP_STD(0x63B0A0);
 
