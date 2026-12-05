@@ -483,9 +483,9 @@ public:
 	int GetZPos(CoordStruct *Coords)
 		{ JMP_THIS(0x578080); }
 
-	// these two VERY slowly reprocess the map after gapgen state changes
-	void sub_657CE0()
-		{ JMP_THIS(0x657CE0); }
+	// Counts one more pending redraw (Inc_Redraws).
+	void IncRedraws()
+		{ JMP_THIS(0x578AC0); }
 
 	void RedrawSidebar(int mode)
 		{ JMP_THIS(0x4F42F0); }

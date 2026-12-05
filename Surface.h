@@ -144,10 +144,24 @@ public:
 class NOVTABLE BSurface : public XSurface
 {
 public:
-	DEFINE_REFERENCE(BSurface, VoxelSurface, 0xB2D928)
+	static constexpr uintptr_t VTable = 0x7E2070;
 
-	BSurface() : XSurface(), Buffer { this->Width * this->Height * 2 } { BytesPerPixel = 2; ((int*)this)[0] = 0x7E2070; }
-	BSurface(int width, int height) : XSurface { width, height }, Buffer { width * height * 2 } { BytesPerPixel = 2; ((int*)this)[0] = 0x7E2070; }
+	// The game's functions in BSurface's vtable, to tell whether an entry has been replaced.
+	struct GameFunctions
+	{
+		static constexpr uintptr_t Lock = 0x4115F0; // BSurface::Lock
+		static constexpr uintptr_t Unlock = 0x411570; // XSurface::Unlock
+		static constexpr uintptr_t GetBytesPerPixel = 0x411630; // BSurface::Get_Bytes_Per_Pixel
+		static constexpr uintptr_t GetPitch = 0x411640; // BSurface::Get_Pitch
+		static constexpr uintptr_t GetWidth = 0x411540; // Surface::Get_Width
+	};
+
+	DEFINE_REFERENCE(BSurface, VoxelSurface, 0xB2D928)
+	// VoxelSurface's pixels (256x256, one byte each). The voxel drawers write to it directly.
+	DEFINE_ARRAY_REFERENCE(BYTE, [256 * 256], VoxelPixelBuffer, 0xB2FF78)
+
+	BSurface() : XSurface(), Buffer { this->Width * this->Height * 2 } { BytesPerPixel = 2; ((int*)this)[0] = VTable; }
+	BSurface(int width, int height) : XSurface { width, height }, Buffer { width * height * 2 } { BytesPerPixel = 2; ((int*)this)[0] = VTable; }
 
 	MemoryBuffer Buffer;
 };
@@ -203,6 +217,7 @@ class NOVTABLE DSurface : public XSurface
 {
 public:
 	DSurface(noinit_t) : XSurface { noinit_t{} } {}
+	DSurface(int width, int height, bool systemMemory, bool unknown) { JMP_THIS(0x4BA5A0); }
 
 	DEFINE_REFERENCE(DSurface*, Tile, 0x8872FCu)
 	DEFINE_REFERENCE(DSurface*, Sidebar, 0x887300u)

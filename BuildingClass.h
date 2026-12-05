@@ -59,7 +59,7 @@ public:
 	virtual CellStruct FindExitCell(DWORD dwUnk, DWORD dwUnk2) const RT(CellStruct);
 	virtual int DistanceToDockingCoord(ObjectClass* pObj) const R0;
 	virtual void Place(bool captured) RX;
-	virtual void UpdateConstructionOptions() RX;
+	virtual void UpdateConstructionOptions() JMP_THIS(0x4456D0); // Update_Buildables
 	virtual void Draw(const Point2D& point, const RectangleStruct& rect) RX;
 	virtual DirStruct FireAngleTo(ObjectClass* pObject) const RT(DirStruct);
 	virtual void Destory(DWORD dwUnused, TechnoClass* pTechno, bool NoSurvivor, CellStruct& cell) RX;

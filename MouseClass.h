@@ -41,6 +41,10 @@ struct TabDataClass
 
 	TabDataClass()
 		{ JMP_THIS(0x4A2350); }
+
+	// CreditClass::AI: rolls the shown value towards the player's money a step at a time; forced, at once.
+	void AI(bool forced)
+		{ JMP_THIS(0x4A2600); }
 };
 
 static_assert(sizeof(TabDataClass) == 0x10);
@@ -50,6 +54,10 @@ class TabClass : public SidebarClass, public INoticeSink
 public:
 	//Static
 	DEFINE_REFERENCE(TabClass, Instance, 0x87F7E8u)
+
+	// TabClass::AI.
+	virtual void Update(const int& keyCode, const Point2D& mouseCoords) override
+		JMP_THIS(0x6D0680);
 
 	TabDataClass TabData;
 	CDTimerClass unknown_timer_552C;

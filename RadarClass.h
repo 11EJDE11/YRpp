@@ -40,6 +40,18 @@ public:
 	virtual void Init_For_House() RX;
 
 	//Non-virtual
+	// Render_Radar.
+	bool RenderRadar()
+		{ JMP_THIS(0x656EC0); }
+
+	// Redraws the radar pixels of one cell.
+	void DrawCellPixels(CellStruct* pCell)
+		{ JMP_THIS(0x6565A0); }
+
+	// Recomputes every radar pixel from the cells. Very slow.
+	void UpdateMap()
+		{ JMP_THIS(0x657CE0); }
+
 	Point2D* GetCrdOnRadar(Point2D *pOutBuffer, CoordStruct *pCrd, bool bRestrictToBound)
 	{
 		JMP_THIS(0x6557F0);

@@ -21,6 +21,22 @@ class NOVTABLE TacticalClass : public AbstractClass
 {
 public:
 	DEFINE_REFERENCE(TacticalClass*, Instance, 0x887324u)
+	// GetOcclusion's shroud shape frame for each combination of covered neighbours (Cell_Shadow's _shadow).
+	DEFINE_ARRAY_REFERENCE(const signed char, [256], ShadowFrames, 0x7F4194)
+
+	// GetOcclusion's neighbours, in the order it looks them up, and the bit each sets in the
+	// ShadowFrames index when it is covered.
+	struct ShadowNeighbour
+	{
+		short X, Y;
+		int Bit;
+	};
+
+	static constexpr ShadowNeighbour ShadowNeighbours[] = {
+		{ -1, -1, 0x40 }, { 0, -1, 0x80 }, { 1, -1, 0x01 },
+		{ -1, 0, 0x20 }, { 1, 0, 0x02 },
+		{ -1, 1, 0x10 }, { 0, 1, 0x08 }, { 1, 1, 0x04 },
+	};
 
 	virtual bool sub_6DBB60(CoordStruct const& a2, CoordStruct const& a3, COLORREF a4, DWORD dwUnk) R0;
 
@@ -112,8 +128,22 @@ public:
 	void RegisterCellAsVisible(CellClass* pCell)
 		JMP_THIS(0x6DA7D0)
 
-	static int DrawTimer(int index, ColorScheme* Scheme, int Time, wchar_t* Text, Point2D* someXY1, Point2D* someXY2)
+	// Print_Timer_On_Tactical.
+	static int __fastcall DrawTimer(int index, ColorScheme* pScheme, int interval, const wchar_t* pText, void* pBlinkTimer, bool* pBlinkState)
 		JMP_STD(0x6D4B50);
+
+	// Set_View_Dimensions.
+	void SetViewDimensions(RectangleStruct* pRect)
+		{ JMP_THIS(0x6D5F60); }
+
+	// Convert_XY: keeps a view centre to the map; true if it moved.
+	bool ConvertXY(Point2D* pCentre)
+		{ JMP_THIS(0x6D8640); }
+
+	// The game's own AdjustForZ (ZDepth_Adjust_For_Height). AdjustForZ above has the same formula in
+	// SSE doubles; this one rounds through the x87 unit.
+	static int __fastcall ZDepthAdjustForHeight(int height)
+		JMP_STD(0x6D20E0);
 
 	void AddSelectable(TechnoClass* pTechno, int x, int y)
 		JMP_THIS(0x6D9EF0);

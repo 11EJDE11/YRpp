@@ -230,7 +230,7 @@ public:
 	virtual void GotHijacked() RX;
 	virtual int SelectWeapon(AbstractClass* pTarget) const R0;
 	virtual int SelectNavalTargeting(AbstractClass* pTarget) const R0;
-	virtual int GetZAdjustment() const R0;
+	virtual int GetZAdjustment() const JMP_THIS(0x704350);
 	virtual ZGradient GetZGradient() const RT(ZGradient);
 	virtual CellStruct GetLastFlightMapCoords() const RT(CellStruct);
 	virtual void SetLastFlightMapCoords(CellStruct coord) RX;
@@ -364,6 +364,11 @@ public:
 	virtual bool RefreshMegaMission() R0;
 
 	//non-virtual
+
+	int IsZFudgeColumn() { JMP_THIS(0x703E70); }
+	int IsZFudgeTunnel() { JMP_THIS(0x704000); }
+	int IsZFudgeCliff() { JMP_THIS(0x704240); }
+	bool IsZFudgeBridge() { JMP_THIS(0x703B10); }
 
 	// (re-)starts the reload timer
 	void StartReloading()

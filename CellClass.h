@@ -99,6 +99,13 @@ public:
 	RectangleStruct* ShapeRect(RectangleStruct* pRet)
 		{ JMP_THIS(0x47FDE0); }
 
+	RectangleStruct* GetTileRect(RectangleStruct* pRet)
+		{ JMP_THIS(0x47FF80); }
+
+	// Recomputes the cell's passability from what is on it.
+	void CheckPassability()
+		{ JMP_THIS(0x483C80); }
+
 	bool IsFogged() // Check Fog maybe?
 		{ JMP_THIS(0x4879B0); }
 

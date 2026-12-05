@@ -38,6 +38,9 @@ public:
 	//Static
 	DEFINE_REFERENCE(AStarClass, Instance, 0x87E8B8u)
 
+	void ResetSubzoneTables()
+		{ JMP_THIS(0x42C1C0); }
+
 	int AttemptPath(
 		CellStruct* pFromMapCrd,
 		CellStruct* pToMapCrd,

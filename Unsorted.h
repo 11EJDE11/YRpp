@@ -42,7 +42,9 @@ public:
 	DEFINE_REFERENCE(HIMC, hIMC, 0xB7355Cu)
 	
 	DEFINE_REFERENCE(bool, bVPLRead, 0x887418u)
-	DEFINE_REFERENCE(bool, bVideoBackBuffer, 0x840A6Cu)
+	DEFINE_REFERENCE(int, bVideoBackBuffer, 0x840A6Cu) // VideoBackBufferAllowed, an int
+	// The x87 control word WinMain saves after setting round-toward-zero (store_fpu_codeword, 0x7C5EE4).
+	DEFINE_REFERENCE(WORD, FPUCodeword, 0x822D80u)
 	DEFINE_REFERENCE(bool, bAllowVRAMSidebar, 0xA8EB96u)
 
 	DEFINE_REFERENCE(RecordFlag, RecordingFlag, 0xA8D5F8u)
@@ -101,6 +103,7 @@ public:
 		DEFINE_REFERENCE(int, LatencyFudge, 0xA8DB9Cu)
 		DEFINE_REFERENCE(int, RequestedFPS, 0xA8B558u)
 		DEFINE_REFERENCE(bool, OutOfSync, 0xA8B8C2)
+		DEFINE_REFERENCE(bool, SawCompletion, 0xA8B8C1u)
 
 		static bool Init()
 		{ JMP_STD(0x5DA6C0); }

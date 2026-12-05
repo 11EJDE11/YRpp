@@ -12,6 +12,12 @@ public:
 	// static
 	DEFINE_REFERENCE(DynamicVectorClass<CommandClass*>, Array, 0x87F658u)
 	DEFINE_REFERENCE((IndexClass<unsigned short, CommandClass*>), Hotkeys, 0x87F680u)
+	// The "SidebarUp" literal the window procedure passes for a mouse wheel notch up.
+	DEFINE_POINTER(const char, SidebarUpName, 0x82764Cu)
+
+	// Activate_Command_From_Name: runs the command with this name.
+	static bool __fastcall ActivateFromName(const char* pName)
+		JMP_STD(0x533F50);
 
 	//CommandClass
 	virtual ~CommandClass() = default;

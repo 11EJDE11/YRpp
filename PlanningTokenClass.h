@@ -101,6 +101,11 @@ public:
 	static void ClearAll()
 		{ JMP_STD(0x6370B0u); }
 
+	// The game's clean-up for an emptied route: decrements the route count for the owner's house and
+	// removes the owner from ActiveRouteOwners.
+	static void __fastcall ClearOwnerRoute(TechnoClass* pOwner)
+		JMP_STD(0x6377B0u);
+
 	// Runs the game's constructor over already-allocated storage.
 	static PlanningTokenClass* Construct(void* pMemory, TechnoClass* pOwnerUnit)
 	{

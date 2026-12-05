@@ -14,6 +14,9 @@ class EBolt
 public:
 	DEFINE_REFERENCE(DynamicVectorClass<EBolt*>, Array, 0x8A0E88u)
 
+	static void __fastcall DrawAll()
+		JMP_STD(0x4C2830);
+
 	//Constructor, Destructor
 	EBolt()
 		{ JMP_THIS(0x4C1E10); }

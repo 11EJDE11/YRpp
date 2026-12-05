@@ -17,6 +17,9 @@ class MessageListClass
 {
 public:
 	DEFINE_REFERENCE(MessageListClass, Instance, 0xA8BC60u)
+	// Message_Input's chat scope, set by the key that opened the prompt (0x55E550): 1 (Enter) the
+	// ChatMask houses, 2 (Backspace) allies, 3 (backslash) everyone.
+	DEFINE_REFERENCE(int, ChatScope, 0xABCE18u)
 
 	explicit MessageListClass() noexcept
 		{ JMP_THIS(0x5D39D0); }

@@ -5,12 +5,18 @@ class IPXConnClass;
 class IPXGlobalConnClass;
 class ConnectionClass;
 class IPXAddressClass;
+struct TheirSync;
 
 class NOVTABLE IPXManagerClass
 {
 public:
 	// Static
 	DEFINE_REFERENCE(IPXManagerClass, Instance, 0xA8E9C0u)
+
+	// Kick_Player_Now: drops the connection, shifts the per-connection sync data along and queues the
+	// REMOVEPLAYER event.
+	static int __fastcall KickPlayerNow(IPXManagerClass* pManager, int connectionIndex, TheirSync* pTheirSync, int error)
+		JMP_STD(0x64B240);
 
 	virtual ~IPXManagerClass() RX;
 
