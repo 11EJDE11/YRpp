@@ -456,16 +456,18 @@ public:
 	static void __fastcall LoadFromINIList(CCINIClass* pINI)
 		{ JMP_STD(0x5009B0); }
 
+	// The start spot this house was placed at, or -1 (an observer). The engine's spot table holds 16;
+	// a game with more start spots than that stores every house's spot in StartingPoint as well.
 	int GetSpawnPosition() const {
 		const int currentIndex = this->ArrayIndex;
 		const int* houseIndices = ScenarioClass::Instance->HouseIndices;
 
-		for (int i = 0; i < 8; i++)
+		for (int i = 0; i < 0x10; i++)
 		{
 			if (houseIndices[i] == currentIndex)
 				return i;
 		}
-		return -1;
+		return this->StartingPoint >= 0x10 ? this->StartingPoint : -1;
 	}
 
 	WaypointClass * GetPlanningWaypointAt(CellStruct *coords)
@@ -726,6 +728,21 @@ public:
 
 	void AssignHandicap(int difficulty)
 		{ JMP_THIS(0x4F6EC0); }
+
+	// Assign_Houses' set-up of a new house: colour, country and starting money.
+	void InitData(int playerColor, int country, int credits)
+		{ JMP_THIS(0x4FCE00); }
+
+	// Assign_Houses' next steps after InitData: per-house set-up (observer colour, ...), then the laser colour.
+	void HandleInitialization()
+		{ JMP_THIS(0x50B840); }
+
+	void InitLaserColor()
+		{ JMP_THIS(0x50BA00); }
+
+	// Sets BaseSpawnCell (and the base centre) for the start spot this house was given.
+	void SetBaseSpawnCell(CellStruct cell)
+		{ JMP_THIS(0x50E000); }
 
 	const CellStruct& GetBaseCenter() const {
 		if(this->BaseCenter != CellStruct::Empty) {

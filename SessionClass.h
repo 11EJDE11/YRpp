@@ -49,6 +49,9 @@ struct NodeNameType {
 	DWORD unknown_int_7F;
 	BYTE unknown_byte_83;
 	BYTE unknown_byte_84;
+
+	int GetStartPoint()
+		{ JMP_THIS(0x696F50); }
 };
 #pragma pack(pop)
 static_assert(sizeof(NodeNameType) == 0x85);
@@ -84,6 +87,10 @@ public:
 	// non-virtual
 	void ReadScenarioDescriptions()
 		{ JMP_THIS(0x699980) }
+
+	// The colour scheme index of a player colour (an index into the game's colour list).
+	int GetColorSchemeIndex(int playerColor)
+		{ JMP_THIS(0x69A310) }
 
 	bool CreateConnections()
 		{ JMP_THIS(0x697B70) }
