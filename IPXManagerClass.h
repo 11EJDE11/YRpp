@@ -11,7 +11,16 @@ class NOVTABLE IPXManagerClass
 {
 public:
 	// Static
-	DEFINE_REFERENCE(IPXManagerClass, Instance, 0xA8E9C0u)
+	// The game's one IPX manager. It lives at 0xA8E9C0 until a 30-player spawner moves it (with room for
+	// 32 connections in front of it); use these instead of the address.
+	static inline IPXManagerClass* InstancePtr = reinterpret_cast<IPXManagerClass*>(0xA8E9C0u);
+	static IPXManagerClass& Instance() { return *InstancePtr; }
+
+	// Where Connection[] is, from the object: +0x28 (7 entries) in the game, -0x80 (32) when moved.
+	static inline int ConnectionOffset = 0x28;
+	static inline int ConnectionCapacity = 7;
+	IPXConnClass*& Connection(int index)
+		{ return reinterpret_cast<IPXConnClass**>(reinterpret_cast<char*>(this) + ConnectionOffset)[index]; }
 
 	// Kick_Player_Now: drops the connection, shifts the per-connection sync data along and queues the
 	// REMOVEPLAYER event.
@@ -58,7 +67,7 @@ public:
 	WORD ProductID;
 	WORD Socket;
 	DWORD ConnectionNum;
-	IPXConnClass* Connection[7];
+	IPXConnClass* ConnectionInPlace[7]; // the game's Connection[]: use Connection(i), which follows a move
 	DWORD NumConnections;
 	IPXGlobalConnClass* __GlobalChannel;
 	IPXGlobalConnClass* __IPXGlobalConn2;
