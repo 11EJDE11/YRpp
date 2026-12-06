@@ -86,7 +86,9 @@ public:
 	DEFINE_REFERENCE(Vector3D<float>, VoxelLightSource, 0x887470)
 	DEFINE_REFERENCE(Vector3D<float>, VoxelShadowLightSource, 0x887420)
 
-	DEFINE_ARRAY_REFERENCE(byte, [8], ChatMask, 0xA8D108u);
+	// Chat-to flags by house: 8 at 0xA8D108 in the game, more when a 30-player spawner moves them.
+	static inline byte* ChatMask = reinterpret_cast<byte*>(0xA8D108u);
+	static inline int ChatMaskCount = 8;
 
 	static struct Network
 	{

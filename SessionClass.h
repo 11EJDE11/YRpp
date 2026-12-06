@@ -62,6 +62,18 @@ class SessionClass
 public:
 	DEFINE_REFERENCE(SessionClass, Instance, 0xA8B238u)
 
+	// Per-player arrays a 30-player spawner moves out of the session (PlayerLimit.Net.cpp in the spawner):
+	// use these, which follow the move, rather than the members.
+	struct MPStatsEntry;
+	static inline MPStatsEntry* MPStatsPtr = reinterpret_cast<MPStatsEntry*>(0xA8B574u);
+	static inline int MPStatsCount = 8;          // by connection
+	static inline int* KickVotesPtr = reinterpret_cast<int*>(0xA8BB40u);
+	static inline int KickVotesCount = 8;        // by house
+	static inline int* KickVotersPtr = reinterpret_cast<int*>(0xA8BB60u); // [house][8]
+	static MPStatsEntry* MPStats() { return MPStatsPtr; }
+	static int* KickVotes() { return KickVotesPtr; }
+	static int* KickVoters() { return KickVotersPtr; }
+
 	static bool IsCampaign()
 	{
 		return Instance.GameMode == GameMode::Campaign;
@@ -180,7 +192,7 @@ public:
 	int MaxMaxAhead;
 	int PrecalcMaxAhead;
 	int PrecalcDesiredFrameRate;
-	struct
+	struct MPStatsEntry
 	{
 		char Name[64];
 		int MaxRoundTrip;
@@ -191,7 +203,7 @@ public:
 		int FrameSyncStalls;
 		int CommandCoundStalls;
 		IPXAddressClass Address;
-	} MPStats[8];
+	} MPStatsInPlace[8]; // by connection; use MPStats(), which follows a move
 	bool EnableMultiplayerDebug;
 	bool DrawMPDebugStats;
 	char field_67E;
@@ -206,10 +218,10 @@ public:
 	DynamicVectorClass<class MultiMission*> MultiMission;
 	char ScenarioFilename[0x202]; // 0x6A8
 	PROTECTED_PROPERTY(char, unknown_8AA[0x5E]);
-	int KickVotes[8]; // 0x908, by house: votes to remove it since the wait dialog opened
-	int KickVoters[64]; // 0x928, who cast them, -1 for none
+	int KickVotesInPlace[8];   // 0x908, by house: votes to remove it since the wait dialog opened; use KickVotes()
+	int KickVotersInPlace[64]; // 0x928, who cast them ([house][8]), -1 for none; use KickVoters()
 	PROTECTED_PROPERTY(char, unknown_A28[0x14A8]);
-	bool PlayerChatEnabled[8]; // 0x1ED0, indexed by house array index
+	bool PlayerChatEnabledInPlace[8]; // 0x1ED0 (Game::ChatMask), indexed by house array index
 	bool LANTaunts;
 	bool WOLTaunts;
 	PROTECTED_PROPERTY(char, unknown_1EDA[0x47A]);
@@ -227,4 +239,4 @@ public:
 #pragma pack(pop)
 
 static_assert(sizeof(SessionClass) == 0x30DC);
-static_assert(offsetof(SessionClass, KickVotes) == 0x908 && offsetof(SessionClass, PlayerChatEnabled) == 0x1ED0);
+static_assert(offsetof(SessionClass, KickVotesInPlace) == 0x908 && offsetof(SessionClass, PlayerChatEnabledInPlace) == 0x1ED0);

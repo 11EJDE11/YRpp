@@ -4,7 +4,10 @@
 
 struct TheirSync
 {
-	DEFINE_ARRAY_REFERENCE(TheirSync, [7], Array, 0xAFA358)
+	// The lockstep's per-connection sync state: 7 at 0xAFA358 in the game, more when a 30-player spawner
+	// moves it. Count is how many there are room for.
+	static inline TheirSync* Array = reinterpret_cast<TheirSync*>(0xAFA358);
+	static inline int Count = 7;
 
 	int Frame;
 	int CommandsSent;
