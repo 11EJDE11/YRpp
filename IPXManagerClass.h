@@ -18,6 +18,10 @@ public:
 	static int __fastcall KickPlayerNow(IPXManagerClass* pManager, int connectionIndex, TheirSync* pTheirSync, int error)
 		JMP_STD(0x64B240);
 
+	// Send_FrameSync: sends the lockstep's FRAMESYNC to every connection.
+	static void __fastcall SendFrameSync(IPXManagerClass* pManager, short mySent)
+		JMP_STD(0x64A000);
+
 	virtual ~IPXManagerClass() RX;
 
 	ConnectionClass* SetTiming(int retrydelta, int maxretries, int timeout, bool a5)

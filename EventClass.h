@@ -23,6 +23,19 @@ public:
 	DEFINE_REFERENCE((QueueClass<EventClass, MAX_EVENTS>), OutList, 0x00A802C8)
 	DEFINE_REFERENCE((QueueClass<EventClass, MAX_EVENTS * 128>), DoList, 0x008B41F8)
 
+	// Add_Compressed_Events: packs OutList's events into pBuffer (queueing them into DoList, maxAhead
+	// frames ahead); the count packed in *pPacked.
+	static int __fastcall AddCompressedEvents(void* pBuffer, int metaSize, int maxAhead, int startOffset, int breakWhen, int* pPacked)
+		JMP_STD(0x64B660);
+
+	// Breakup_Receive_Packet: unpacks a packet's events into DoList; -1 when it is full.
+	static int __fastcall BreakupReceivePacket(void* pBuffer, int size)
+		JMP_STD(0x64BDD0);
+
+	// Execute_DoList: runs this frame's events of every house, comparing their FRAMEINFO CRCs.
+	static int __fastcall ExecuteDoList(int mplayerMax, int house, void* pConnections, void* pSkipCrcTimer, void* pTheirSync)
+		JMP_STD(0x64C380);
+
 	DEFINE_REFERENCE((QueueClass<EventClass, MAX_EVENTS * 2>), MegaMissionList, 0x00A83ED0)
 	// 8 houses, 8-time cache targets
 	DEFINE_ARRAY_REFERENCE(DWORD, [8 * 8], MegaMissionTargetNum, 0x00AC50FC)

@@ -47,6 +47,17 @@ public:
 	DEFINE_REFERENCE(WORD, FPUCodeword, 0x822D80u)
 	DEFINE_REFERENCE(bool, bAllowVRAMSidebar, 0xA8EB96u)
 
+	// The scenario's end, as the game loop reads it (PlayerWins, PlayerLoses, PlayerAborts, PlayerRestarts).
+	DEFINE_REFERENCE(int, PlayerWins, 0xA8ECD0u)
+	DEFINE_REFERENCE(bool, PlayerAborts, 0xA83D48u)
+	DEFINE_REFERENCE(bool, PlayerLoses, 0xA83D49u)
+	DEFINE_REFERENCE(int, PlayerRestarts, 0x8B41C0u)
+	DEFINE_REFERENCE(unsigned int, ScenarioCRC, 0xA8E7A8u)
+
+	// Windows_Message_Handler: pumps the window's messages.
+	static void __fastcall WindowsMessageHandler()
+		JMP_STD(0x5D4D50);
+
 	DEFINE_REFERENCE(RecordFlag, RecordingFlag, 0xA8D5F8u)
 	DEFINE_REFERENCE(CCFileClass, RecordFile, 0xA8D58Cu)
 
@@ -104,6 +115,11 @@ public:
 		DEFINE_REFERENCE(int, RequestedFPS, 0xA8B558u)
 		DEFINE_REFERENCE(bool, OutOfSync, 0xA8B8C2)
 		DEFINE_REFERENCE(bool, SawCompletion, 0xA8B8C1u)
+		DEFINE_REFERENCE(int, ConnectionLost, 0xB0BD78u)
+		// The order codec's per-house frame bookkeeping (reused unit lists), and Queue_AI_Multiplayer's my_sent.
+		DEFINE_ARRAY_REFERENCE(int, [8], SendPacketTheirFrames, 0xAFA338u)
+		DEFINE_ARRAY_REFERENCE(int, [8], SendPacketMyFrames, 0xAFA42Cu)
+		DEFINE_REFERENCE(unsigned short, QueueAIMySent, 0xAFA400u)
 
 		static bool Init()
 		{ JMP_STD(0x5DA6C0); }
